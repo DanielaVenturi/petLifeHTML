@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema – Pet Life 🐾</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #e8789a;
+    --rosa-escuro: #c9527a;
+    --rosa-claro: #fde8ef;
+    --creme: #fffaf6;
+    --texto: #3b2a33;
+    --suave: #7a6570;
+    --borda: #f3d3de;
+    --sombra: 0 10px 30px rgba(201, 82, 122, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    background: var(--creme);
+    color: var(--texto);
+    line-height: 1.7;
+  }
+  h1, h2, h3, .logo { font-family: "Fredoka", "Nunito", sans-serif; }
+  a { color: var(--rosa-escuro); }
+
+  /* ---------- Navegação ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 250, 246, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borda);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .logo { font-size: 1.4rem; font-weight: 700; color: var(--rosa-escuro); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo svg { width: 28px; height: 28px; fill: var(--rosa); }
+  .nav-links { display: flex; gap: 22px; list-style: none; flex-wrap: wrap; }
+  .nav-links a { text-decoration: none; color: var(--suave); font-weight: 600; font-size: 0.95rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--rosa-escuro); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #fde8ef 0%, #fff3e9 100%);
+    padding: 90px 24px 110px; text-align: center;
+  }
+  .hero .patas { position: absolute; inset: 0; pointer-events: none; }
+  .hero .patas svg { position: absolute; fill: var(--rosa); opacity: .12; }
+  .hero-content { position: relative; max-width: 780px; margin: 0 auto; }
+  .tag {
+    display: inline-block; background: #fff; color: var(--rosa-escuro);
+    border: 1px solid var(--borda); border-radius: 999px;
+    padding: 6px 16px; font-weight: 700; font-size: .85rem; letter-spacing: .04em;
+    margin-bottom: 22px;
+  }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1.1; color: var(--texto); }
+  .hero h1 span { color: var(--rosa); }
+  .hero p { font-size: 1.2rem; color: var(--suave); margin: 18px auto 34px; max-width: 600px; }
+  .botoes { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 999px; font-weight: 700; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primario { background: var(--rosa); color: #fff; box-shadow: var(--sombra); }
+  .btn-secundario { background: #fff; color: var(--rosa-escuro); border: 2px solid var(--borda); }
+
+  /* ---------- Seções ---------- */
+  section { padding: 80px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .titulo-secao { text-align: center; margin-bottom: 44px; }
+  .titulo-secao .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--rosa-claro); color: var(--rosa-escuro);
+    font-family: "Fredoka", sans-serif; font-weight: 700; margin-bottom: 12px;
+  }
+  .titulo-secao h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+  .titulo-secao p { color: var(--suave); max-width: 620px; margin: 8px auto 0; }
+
+  /* Ficha do projeto */
+  .ficha {
+    max-width: 900px; margin: -60px auto 0; position: relative;
+    background: #fff; border-radius: 24px; box-shadow: var(--sombra);
+    border: 1px solid var(--borda);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .ficha div { padding: 26px 28px; border-right: 1px solid var(--borda); }
+  .ficha div:last-child { border-right: none; }
+  .ficha small { display: block; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; font-weight: 700; color: var(--rosa); margin-bottom: 6px; }
+  .ficha strong { font-weight: 700; font-size: 1rem; }
+
+  /* Cartões de texto */
+  .duas-colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+  .cartao {
+    background: #fff; border: 1px solid var(--borda); border-radius: 22px;
+    padding: 34px; box-shadow: 0 4px 14px rgba(201, 82, 122, 0.06);
+  }
+  .cartao .icone { font-size: 2rem; margin-bottom: 10px; }
+  .cartao h3 { font-size: 1.4rem; margin-bottom: 12px; }
+  .cartao p + p { margin-top: 12px; }
+  .destaque { font-weight: 700; color: var(--rosa-escuro); }
+
+  .faixa { background: #fff; border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+
+  /* Objetivo */
+  .objetivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .objetivo { background: var(--rosa-claro); border-radius: 20px; padding: 28px; }
+  .objetivo .icone { font-size: 1.8rem; }
+  .objetivo h3 { font-size: 1.15rem; margin: 8px 0 6px; }
+  .objetivo p { color: var(--suave); font-size: .97rem; }
+
+  /* Requisitos */
+  .requisitos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media (max-width: 820px) { .requisitos { grid-template-columns: 1fr; } }
+  .rf {
+    background: #fff; border: 1px solid var(--borda); border-radius: 18px; padding: 24px;
+    display: flex; gap: 16px; transition: transform .2s, box-shadow .2s;
+  }
+  .rf:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+  .rf-cod {
+    flex-shrink: 0; width: 56px; height: 56px; border-radius: 16px;
+    background: var(--rosa); color: #fff; font-family: "Fredoka", sans-serif; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; font-size: .95rem;
+  }
+  .rf h3 { font-size: 1.08rem; margin-bottom: 4px; }
+  .rf p { color: var(--suave); font-size: .95rem; line-height: 1.6; }
+
+  /* Repositório */
+  .repo {
+    max-width: 820px; margin: 0 auto; text-align: center;
+    background: linear-gradient(135deg, var(--rosa) 0%, var(--rosa-escuro) 100%);
+    color: #fff; border-radius: 28px; padding: 54px 34px; box-shadow: var(--sombra);
+  }
+  .repo h2 { font-size: 2rem; margin-bottom: 12px; }
+  .repo p { opacity: .92; max-width: 560px; margin: 0 auto 26px; }
+  .repo .btn { background: #fff; color: var(--rosa-escuro); }
+  .repo code { display: block; margin-top: 18px; font-size: .9rem; opacity: .85; word-break: break-all; }
+  .repo svg { width: 20px; height: 20px; fill: currentColor; }
+
+  footer { text-align: center; padding: 40px 24px; color: var(--suave); font-size: .92rem; }
+  footer .logo { justify-content: center; margin-bottom: 6px; }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .ficha div { border-right: none; border-bottom: 1px solid var(--borda); }
+    .ficha div:last-child { border-bottom: none; }
+    section { padding: 64px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ícone de pata reutilizável -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="pata" viewBox="0 0 64 64">
+    <ellipse cx="14" cy="26" rx="7" ry="9"/>
+    <ellipse cx="26" cy="14" rx="7" ry="9"/>
+    <ellipse cx="40" cy="14" rx="7" ry="9"/>
+    <ellipse cx="52" cy="26" rx="7" ry="9"/>
+    <path d="M33 30c-9 0-19 12-19 21 0 6 5 8 10 8 4 0 6-2 9-2s5 2 9 2c5 0 10-2 10-8 0-9-10-21-19-21z"/>
+  </symbol>
+</svg>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#inicio" class="logo"><svg><use href="#pata"/></svg>Pet Life</a>
+    <ul class="nav-links">
+      <li><a href="#tema">Tema</a></li>
+      <li><a href="#problema">Problema</a></li>
+      <li><a href="#objetivo">Objetivo</a></li>
+      <li><a href="#requisitos">Requisitos</a></li>
+      <li><a href="#repositorio">Repositório</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="patas">
+    <svg style="width:90px;height:90px;top:12%;left:6%;transform:rotate(-20deg)"><use href="#pata"/></svg>
+    <svg style="width:60px;height:60px;top:62%;left:14%;transform:rotate(15deg)"><use href="#pata"/></svg>
+    <svg style="width:110px;height:110px;top:18%;right:7%;transform:rotate(25deg)"><use href="#pata"/></svg>
+    <svg style="width:56px;height:56px;top:68%;right:16%;transform:rotate(-10deg)"><use href="#pata"/></svg>
+  </div>
+  <div class="hero-content">
+    <span class="tag">🐾 PROJETO DE PROGRAMAÇÃO ORIENTADA A OBJETOS</span>
+    <h1>Sistema <span>Pet Life</span></h1>
+    <p>Sistema de Gerenciamento de Animais de Estimação: tutores, cachorros, gatos e seus cuidados, tudo em um só lugar.</p>
+    <div class="botoes">
+      <a href="#requisitos" class="btn btn-primario">Ver funcionalidades</a>
+      <a href="#repositorio" class="btn btn-secundario">Código-fonte</a>
+    </div>
+  </div>
+</header>
+
+<div class="container" style="padding: 0 24px;">
+  <div class="ficha">
+    <div><small>Universidade</small><strong>Universidade da Região de Joinville – UNIVILLE</strong></div>
+    <div><small>Desenvolvido por</small><strong>Daniela Venturi, Ayme Adna e Carolina Vitória de Brum</strong></div>
+    <div><small>Disciplina</small><strong>Programação Orientada a Objetos</strong></div>
+    <div><small>Cursos</small><strong>Engenharia de Software e Sistemas de Informação</strong></div>
+  </div>
+</div>
+
+<section id="tema">
+  <div class="container">
+    <div class="titulo-secao">
+      <div class="num">1–2</div>
+      <h2>O projeto</h2>
+    </div>
+    <div class="duas-colunas">
+      <div class="cartao">
+        <div class="icone">🏷️</div>
+        <h3>1. Nome do projeto</h3>
+        <p class="destaque">Pet Life – Sistema de Gerenciamento de Animais de Estimação.</p>
+      </div>
+      <div class="cartao">
+        <div class="icone">🐶🐱</div>
+        <h3>2. Tema escolhido</h3>
+        <p>O tema escolhido é o gerenciamento de animais de estimação, tutores e cuidados relacionados aos pets. O sistema está voltado à organização e ao armazenamento de informações de cachorros, gatos e seus respectivos tutores, permitindo um controle mais prático dos dados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problema" class="faixa">
+  <div class="container">
+    <div class="titulo-secao">
+      <div class="num">3</div>
+      <h2>Descrição do problema</h2>
+    </div>
+    <div class="cartao" style="max-width: 820px; margin: 0 auto;">
+      <p>Muitas pessoas possuem animais de estimação e precisam organizar informações relacionadas aos seus pets, como dados de identificação, informações dos tutores e cuidados realizados.</p>
+      <p>Quando essas informações são armazenadas manualmente ou em diferentes locais, pode haver dificuldade para consultar, atualizar e manter os dados organizados.</p>
+      <p>Diante disso, surgiu a proposta do <span class="destaque">Pet Life</span>, um sistema que busca facilitar o gerenciamento dessas informações, centralizando os dados dos tutores, animais e cuidados em uma única aplicação.</p>
+    </div>
+  </div>
+</section>
+
+<section id="objetivo">
+  <div class="container">
+    <div class="titulo-secao">
+      <div class="num">4</div>
+      <h2>Objetivo do sistema</h2>
+      <p>O objetivo do Pet Life é desenvolver uma aplicação que permita cadastrar, consultar, listar e editar informações de tutores e animais de estimação, além de registrar os cuidados realizados.</p>
+    </div>
+    <div class="objetivos">
+      <div class="objetivo">
+        <div class="icone">🗂️</div>
+        <h3>Organização dos dados</h3>
+        <p>Facilitar a organização das informações de tutores, animais e cuidados.</p>
+      </div>
+      <div class="objetivo">
+        <div class="icone">🔗</div>
+        <h3>Animais e tutores</h3>
+        <p>Permitir a associação entre os animais e seus respectivos tutores.</p>
+      </div>
+      <div class="objetivo">
+        <div class="icone">💾</div>
+        <h3>Dados persistentes</h3>
+        <p>Garantir que as informações cadastradas permaneçam armazenadas mesmo após o encerramento do programa.</p>
+      </div>
+      <div class="objetivo">
+        <div class="icone">☕</div>
+        <h3>POO com Java</h3>
+        <p>Aplicar os conceitos de Programação Orientada a Objetos utilizando a linguagem Java.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="requisitos" class="faixa">
+  <div class="container">
+    <div class="titulo-secao">
+      <div class="num">5</div>
+      <h2>Requisitos funcionais</h2>
+      <p>Os requisitos funcionais descrevem as funcionalidades que o sistema deverá disponibilizar aos usuários.</p>
+    </div>
+    <div class="requisitos">
+      <div class="rf"><div class="rf-cod">RF01</div><div><h3>Cadastro de tutores</h3><p>O sistema deverá permitir o cadastro de tutores, armazenando suas informações para consultas futuras.</p></div></div>
+      <div class="rf"><div class="rf-cod">RF02</div><div><h3>Cadastro de animais</h3><p>O sistema deverá permitir o cadastro de animais de estimação, incluindo cachorros e gatos, registrando suas respectivas informações.</p></div></div>
+      <div class="rf"><div class="rf-cod">RF03</div><div><h3>Associação de animais aos tutores</h3><p>O sistema deverá permitir vincular cada animal cadastrado ao seu respectivo tutor.</p></div></div>
+      <div class="rf"><div class="rf-cod">RF04</div><div><h3>Listagem de tutores</h3><p>O sistema deverá disponibilizar uma funcionalidade para consultar e listar todos os tutores cadastrados.</p></div></div>
+      <div class="rf"><div class="rf-cod">RF05</div><div><h3>Listagem de animais</h3><p>O sistema deverá permitir visualizar os animais cadastrados, apresentando suas informações.</p></div></div>
+      <div class="rf"><div class="rf-cod">RF06</div><div><h3>Cadastro de cuidados</h3><p>O sistema deverá permitir registrar cuidados relacionados aos animais de estimação.</p></div></div>
+      <div class="rf"><div class="rf-cod">RF07</div><div><h3>Consulta de animais por tutor</h3><p>O sistema deverá permitir consultar quais animais estão associados a determinado tutor.</p></div></div>
+      <div class="rf"><div class="rf-cod">RF08</div><div><h3>Edição de dados dos animais</h3><p>O sistema deverá permitir alterar informações de animais que já estejam cadastrados.</p></div></div>
+      <div class="rf"><div class="rf-cod">RF09</div><div><h3>Listagem de cuidados</h3><p>O sistema deverá permitir consultar os cuidados registrados.</p></div></div>
+      <div class="rf"><div class="rf-cod">RF10</div><div><h3>Armazenamento de informações</h3><p>O sistema deverá salvar os dados de tutores, animais e cuidados em arquivos, permitindo recuperar as informações quando o programa for executado novamente.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="repositorio">
+  <div class="repo">
+    <div class="num" style="background:rgba(255,255,255,.2);color:#fff;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:700;margin-bottom:12px;">6</div>
+    <h2>Link do repositório</h2>
+    <p>O código-fonte do projeto Pet Life está disponível no GitHub, permitindo acessar os arquivos e acompanhar o desenvolvimento do sistema.</p>
+    <a class="btn" href="https://github.com/DanielaVenturi/PetLife.java.git" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      Acessar no GitHub
+    </a>
+    <code>https://github.com/DanielaVenturi/PetLife.java.git</code>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><svg style="width:24px;height:24px;fill:var(--rosa)"><use href="#pata"/></svg>Pet Life</div>
+  <p>UNIVILLE · Programação Orientada a Objetos · Engenharia de Software e Sistemas de Informação</p>
+</footer>
+
+</body>
+</html>
